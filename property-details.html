@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Property details | Lintel</title>
+    <meta name="description" content="Photos, facts and what it is like to live in this home." />
+    <meta name="theme-color" content="#17382c" />
+    <meta property="og:title" content="Property details | Lintel" />
+    <meta property="og:description" content="Photos, facts and what it is like to live in this home." />
+    <meta property="og:image" content="images/poster.jpg" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/splide-core.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      /* Runs before first paint: shows the preloader and hides content that animates in.
+         If the main script never starts, everything is shown again after four seconds. */
+      (function (root) {
+        root.classList.add("js", "loading");
+        try {
+          var visit = performance.getEntriesByType("navigation")[0];
+          if (sessionStorage.getItem("lintel-page") || (visit && visit.type === "back_forward")) root.classList.add("loading-fast");
+        } catch (e) {}
+        setTimeout(function () {
+          if (!window.lintelReady) root.classList.remove("js", "loading");
+        }, 4000);
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="sr-only z-[70] rounded-full bg-lime px-5 py-3 text-pine-deep focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+
+    <!-- Preloader, also used as a short fade between pages -->
+    <div class="loader" data-loader aria-hidden="true">
+      <div class="loader-logo">
+        <svg viewBox="0 0 28 28" fill="currentColor"><path d="M0 3h28v5H0zM3 11h6v14H3zM19 11h6v14h-6z" /></svg>
+        <span>Lintel</span>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header" data-header>
+      <div class="wrap flex h-20 items-center justify-between gap-6">
+        <a href="index.html" class="flex items-center gap-3" aria-label="Lintel, home page">
+          <svg class="brand-mark w-7" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M0 3h28v5H0zM3 11h6v14H3zM19 11h6v14h-6z" /></svg>
+          <span class="text-2xl font-medium tracking-[-0.04em]">Lintel</span>
+        </a>
+
+        <nav class="hidden items-center gap-9 text-[0.9688rem] font-medium lg:flex" aria-label="Main">
+          <a class="nav-link" href="property.html" aria-current="page">Property</a>
+          <a class="nav-link" href="service.html">Services</a>
+          <a class="nav-link" href="company.html">Company</a>
+          <a class="nav-link" href="contact.html">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-5">
+          <a href="property.html#saved" class="relative grid size-11 place-items-center" aria-label="Saved homes" data-saved-link>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20S3.5 15 3.5 8.9A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.5 2.4C20.5 15 12 20 12 20Z" /></svg>
+            <span class="absolute right-0 top-0 grid h-5 min-w-5 place-items-center rounded-full bg-lime px-1 text-xs font-semibold text-pine-deep" data-saved-count>0</span>
+          </a>
+          <a href="contact.html" class="btn btn-lime max-sm:hidden"><span class="roll"><span data-text="Book a viewing">Book a viewing</span></span></a>
+          <button type="button" class="grid size-11 place-items-center lg:hidden" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-menu-button>
+            <span class="relative block h-3 w-6" aria-hidden="true">
+              <i class="absolute left-0 top-0 block h-0.5 w-full bg-current" data-bar></i>
+              <i class="absolute bottom-0 left-0 block h-0.5 w-full bg-current" data-bar></i>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Small screen menu -->
+    <div class="menu" id="menu" data-menu data-lenis-prevent>
+      <nav class="flex flex-col gap-1" aria-label="Small screen">
+        <a class="title overflow-hidden py-1" href="index.html"><span class="block" data-menu-item>Home</span></a>
+        <a class="title overflow-hidden py-1" href="property.html"><span class="block" data-menu-item>Property</span></a>
+        <a class="title overflow-hidden py-1" href="service.html"><span class="block" data-menu-item>Services</span></a>
+        <a class="title overflow-hidden py-1" href="company.html"><span class="block" data-menu-item>Company</span></a>
+        <a class="title overflow-hidden py-1" href="contact.html"><span class="block" data-menu-item>Contact</span></a>
+      </nav>
+      <div class="mt-10" data-menu-item>
+        <p class="text-white/70">hello@lintel.example</p>
+        <p class="text-white/70">+1 (555) 010-0142</p>
+      </div>
+    </div>
+
+  <!-- One template for every home. js/main.js fills it from js/homes.js using ?home=SLUG -->
+  <main id="main" data-property>
+    <!-- Hero -->
+    <section class="relative flex h-[78svh] min-h-[32rem] items-end overflow-clip bg-pine text-white" data-hero>
+      <div class="absolute inset-0" data-hero-media>
+        <img src="images/homes/casa-alta.webp" alt="" width="1800" height="1200" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" data-hero-img data-p-photo />
+        <div class="absolute inset-0 bg-[linear-gradient(0deg,rgb(15_38_30/0.82),rgb(15_38_30/0.12)_58%,rgb(15_38_30/0.4))]"></div>
+      </div>
+      <div class="wrap relative flex flex-wrap items-end justify-between gap-6 pb-24 lg:pb-28" data-hero-copy>
+        <div>
+          <h1 class="display" data-hero-title data-p="name">Casa Alta</h1>
+          <p class="subtitle mt-3 text-white/90" data-hero-item data-p="place">Marbella, Spain</p>
+        </div>
+        <div class="flex items-center gap-4" data-hero-item>
+          <p class="subtitle text-[1.75rem]" data-p="price">$2,450,000</p>
+          <button type="button" class="save" aria-pressed="false" aria-label="Save this home" data-save="casa-alta">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 20S3.5 15 3.5 8.9A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.5 2.4C20.5 15 12 20 12 20Z" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Facts -->
+    <section class="sheet on-light bg-white">
+      <div class="wrap pb-20 pt-24 lg:pt-32">
+        <p class="mx-auto max-w-[62rem] text-[clamp(1.375rem,2.3vw,2.125rem)] font-light leading-[1.35] tracking-[-0.025em]" data-lines data-p="intro"></p>
+        <dl class="mx-auto mt-16 grid max-w-[62rem] grid-cols-2 gap-px overflow-hidden rounded-[1.25rem] border border-line bg-line md:grid-cols-3" data-p-facts data-rise></dl>
+      </div>
+
+      <!-- Gallery -->
+      <div class="wrap pb-24">
+        <div class="relative" data-door>
+          <div class="splide" aria-label="Photos of this home" data-gallery>
+            <div class="splide__track rounded-[1.5rem]"><ul class="splide__list" data-p-slides></ul></div>
+            <div class="splide__arrows absolute bottom-5 right-5 flex gap-2">
+              <button type="button" class="splide__arrow splide__arrow--prev round-btn border-white bg-white" aria-label="Previous photo">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16.5 10h-13M8.5 5l-5 5 5 5" /></svg>
+              </button>
+              <button type="button" class="splide__arrow splide__arrow--next round-btn border-white bg-white" aria-label="Next photo">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 10h13M11.5 5l5 5-5 5" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="splide thumbs mt-4" aria-label="Photo thumbnails" data-thumbs data-rise>
+          <div class="splide__track"><ul class="splide__list" data-p-thumbs></ul></div>
+        </div>
+      </div>
+
+      <!-- Details -->
+      <div class="wrap grid gap-12 pb-36 lg:grid-cols-[1fr_1.6fr]">
+        <h2 class="title max-w-[12ch]" data-lines>What it is like to live here</h2>
+        <dl class="border-t border-line" data-p-features></dl>
+      </div>
+    </section>
+
+    <!-- Brief form -->
+    <section class="sheet on-dark bg-pine text-white">
+      <div class="wrap grid gap-16 pb-32 pt-24 lg:grid-cols-[1fr_1.15fr] lg:gap-24 lg:pb-40 lg:pt-32">
+        <div class="flex flex-col justify-between gap-12">
+          <div>
+            <h2 class="title max-w-[14ch]" data-lines>Come and see it for yourself</h2>
+            <p class="mt-6 max-w-[42ch] text-white/80" data-rise>Choose a day and an advisor will meet you at the door. Allow an hour, and bring anyone who will live there too.</p>
+          </div>
+          <dl class="flex flex-wrap gap-x-14 gap-y-6" data-rise>
+            <div>
+              <dt class="text-[0.9375rem] text-white/70">Email</dt>
+              <dd class="mt-1 font-medium">hello@lintel.example</dd>
+            </div>
+            <div>
+              <dt class="text-[0.9375rem] text-white/70">Phone</dt>
+              <dd class="mt-1 font-medium">+1 (555) 010-0142</dd>
+            </div>
+          </dl>
+        </div>
+        <form class="grid gap-x-8 gap-y-8 sm:grid-cols-2" data-form>
+          <div class="field field-dark" data-rise>
+            <label for="brief-name">Name</label>
+            <input id="brief-name" name="name" type="text" autocomplete="name" placeholder="First and last name" required />
+          </div>
+          <div class="field field-dark" data-rise>
+            <label for="brief-email">Email</label>
+            <input id="brief-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field field-dark" data-rise>
+            <label for="brief-goal">I want to</label>
+            <select id="brief-goal" name="goal">
+              <option>Buy a home</option>
+              <option>Rent a home</option>
+              <option>Sell my home</option>
+              <option>Find out what my home is worth</option>
+            </select>
+          </div>
+          <div class="field field-dark" data-rise>
+            <label for="brief-place">Where</label>
+            <input id="brief-place" name="place" type="text" placeholder="City or area" />
+          </div>
+          <div class="field field-dark" data-rise>
+            <label for="brief-budget">Budget</label>
+            <input id="brief-budget" name="budget" type="text" inputmode="numeric" placeholder="$900,000" />
+          </div>
+          <div class="field field-dark" data-rise>
+            <label for="brief-date">Best day to talk</label>
+            <input id="brief-date" name="date" type="date" />
+          </div>
+          <div class="flex flex-col gap-4 sm:col-span-2" data-rise>
+            <button type="submit" class="btn btn-lime w-full sm:w-fit sm:min-w-52"><span class="roll"><span data-text="Send my brief">Send my brief</span></span></button>
+            <p class="form-note text-white/85" role="status" data-form-note></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Similar homes -->
+    <section class="sheet on-light bg-white">
+      <div class="wrap pb-36 pt-24 lg:pt-32">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2 class="title" data-lines>Similar homes</h2>
+          <a href="property.html" class="link font-medium text-pine" data-rise>See all homes</a>
+        </div>
+        <div class="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" data-homes="similar"></div>
+      </div>
+    </section>
+  </main>
+
+    <!-- Closing call to action -->
+    <section class="sheet on-dark bg-pine text-white" data-parallax-wrap>
+      <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img src="images/places/dusk-pool.webp" alt="" width="2400" height="1500" loading="lazy" class="absolute inset-x-0 -top-[12%] h-[124%] w-full max-w-none object-cover" data-parallax />
+        <div class="absolute inset-0 bg-pine-deep/45"></div>
+      </div>
+      <div class="wrap relative flex min-h-[88svh] flex-col items-center justify-center pb-36 pt-28 text-center">
+        <h2 class="display max-w-[14ch]" data-lines>Ready to see one in person?</h2>
+        <p class="mt-7 max-w-[46ch] text-balance text-lg text-white" data-rise>Pick a home and a day. An advisor meets you at the door and stays as long as you need.</p>
+        <div class="mt-9" data-rise>
+          <a href="contact.html" class="btn btn-lime"><span class="roll"><span data-text="Book a viewing">Book a viewing</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer: a plain lime beam, then the white sheet slides over it -->
+    <footer>
+      <div class="sheet h-[7.5rem] bg-lime" aria-hidden="true"></div>
+
+      <div class="sheet on-light bg-white">
+        <div class="wrap pb-6 pt-14 lg:pt-16">
+          <div class="grid gap-12 lg:grid-cols-[1fr_3fr] lg:gap-10 xl:grid-cols-[1.1fr_2fr]" data-rise>
+            <a href="index.html" class="loader-logo justify-self-start self-start" aria-label="Lintel, home page">
+              <svg class="text-pine" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M0 3h28v5H0zM3 11h6v14H3zM19 11h6v14h-6z" /></svg>
+              <span>Lintel</span>
+            </a>
+            <div class="grid grid-cols-[0.9fr_1.1fr] gap-x-5 gap-y-10 md:gap-x-5 xl:gap-x-8 md:grid-cols-[1fr_1fr_1.35fr_1.35fr]">
+              <nav aria-labelledby="footer-homes">
+                <h2 class="font-medium" id="footer-homes">Homes</h2>
+                <ul class="mt-4 space-y-2">
+                  <li><a class="footer-link" href="property.html">All homes</a></li>
+                  <li><a class="footer-link" href="property.html?deal=buy">Homes to buy</a></li>
+                  <li><a class="footer-link" href="property.html?deal=rent">Homes to rent</a></li>
+                  <li><a class="footer-link" href="property.html#saved">Saved homes</a></li>
+                </ul>
+              </nav>
+              <nav aria-labelledby="footer-lintel">
+                <h2 class="font-medium" id="footer-lintel">Lintel</h2>
+                <ul class="mt-4 space-y-2">
+                  <li><a class="footer-link" href="service.html">Services</a></li>
+                  <li><a class="footer-link" href="company.html">Company</a></li>
+                  <li><a class="footer-link" href="contact.html">Contact</a></li>
+                </ul>
+              </nav>
+              <div>
+                <h2 class="font-medium">Lisbon office</h2>
+                <p class="mt-4 text-moss">Chiado, Lisbon</p>
+                <p class="mt-2 text-moss">Monday to Friday,<br />9:00 to 18:00</p>
+              </div>
+              <div>
+                <h2 class="font-medium">Copenhagen office</h2>
+                <p class="mt-4 text-moss">Nørrebro, Copenhagen</p>
+                <p class="mt-2 text-moss">Monday to Saturday,<br />9:00 to 17:00</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12 flex flex-col gap-2 border-t border-line pt-5 text-[0.9375rem] text-moss lg:flex-row lg:items-center lg:justify-between">
+            <p>© 2026 Lintel. All rights reserved</p>
+            <p>Design and build by <a class="link font-medium text-pine" href="https://alnoman.vercel.app/" target="_blank" rel="noopener">Abdullah Al Noman</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/vendor/ScrollTrigger.min.js"></script>
+    <script src="js/vendor/SplitText.min.js"></script>
+    <script src="js/vendor/CustomEase.min.js"></script>
+    <script src="js/vendor/Flip.min.js"></script>
+    <script src="js/vendor/splide.min.js"></script>
+    <script src="js/vendor/lenis.min.js"></script>
+    <script src="js/homes.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

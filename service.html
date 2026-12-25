@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Services | Lintel</title>
+    <meta name="description" content="Buying, selling, renting, valuation and moving in. Fixed prices agreed before we start." />
+    <meta name="theme-color" content="#17382c" />
+    <meta property="og:title" content="Services | Lintel" />
+    <meta property="og:description" content="Buying, selling, renting, valuation and moving in. Fixed prices agreed before we start." />
+    <meta property="og:image" content="images/poster.jpg" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/splide-core.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      /* Runs before first paint: shows the preloader and hides content that animates in.
+         If the main script never starts, everything is shown again after four seconds. */
+      (function (root) {
+        root.classList.add("js", "loading");
+        try {
+          var visit = performance.getEntriesByType("navigation")[0];
+          if (sessionStorage.getItem("lintel-page") || (visit && visit.type === "back_forward")) root.classList.add("loading-fast");
+        } catch (e) {}
+        setTimeout(function () {
+          if (!window.lintelReady) root.classList.remove("js", "loading");
+        }, 4000);
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="sr-only z-[70] rounded-full bg-lime px-5 py-3 text-pine-deep focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+
+    <!-- Preloader, also used as a short fade between pages -->
+    <div class="loader" data-loader aria-hidden="true">
+      <div class="loader-logo">
+        <svg viewBox="0 0 28 28" fill="currentColor"><path d="M0 3h28v5H0zM3 11h6v14H3zM19 11h6v14h-6z" /></svg>
+        <span>Lintel</span>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header" data-header>
+      <div class="wrap flex h-20 items-center justify-between gap-6">
+        <a href="index.html" class="flex items-center gap-3" aria-label="Lintel, home page">
+          <svg class="brand-mark w-7" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M0 3h28v5H0zM3 11h6v14H3zM19 11h6v14h-6z" /></svg>
+          <span class="text-2xl font-medium tracking-[-0.04em]">Lintel</span>
+        </a>
+
+        <nav class="hidden items-center gap-9 text-[0.9688rem] font-medium lg:flex" aria-label="Main">
+          <a class="nav-link" href="property.html">Property</a>
+          <a class="nav-link" href="service.html" aria-current="page">Services</a>
+          <a class="nav-link" href="company.html">Company</a>
+          <a class="nav-link" href="contact.html">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-5">
+          <a href="property.html#saved" class="relative grid size-11 place-items-center" aria-label="Saved homes" data-saved-link>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20S3.5 15 3.5 8.9A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.5 2.4C20.5 15 12 20 12 20Z" /></svg>
+            <span class="absolute right-0 top-0 grid h-5 min-w-5 place-items-center rounded-full bg-lime px-1 text-xs font-semibold text-pine-deep" data-saved-count>0</span>
+          </a>
+          <a href="contact.html" class="btn btn-lime max-sm:hidden"><span class="roll"><span data-text="Book a viewing">Book a viewing</span></span></a>
+          <button type="button" class="grid size-11 place-items-center lg:hidden" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-menu-button>
+            <span class="relative block h-3 w-6" aria-hidden="true">
+              <i class="absolute left-0 top-0 block h-0.5 w-full bg-current" data-bar></i>
+              <i class="absolute bottom-0 left-0 block h-0.5 w-full bg-current" data-bar></i>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Small screen menu -->
+    <div class="menu" id="menu" data-menu data-lenis-prevent>
+      <nav class="flex flex-col gap-1" aria-label="Small screen">
+        <a class="title overflow-hidden py-1" href="index.html"><span class="block" data-menu-item>Home</span></a>
+        <a class="title overflow-hidden py-1" href="property.html"><span class="block" data-menu-item>Property</span></a>
+        <a class="title overflow-hidden py-1" href="service.html"><span class="block" data-menu-item>Services</span></a>
+        <a class="title overflow-hidden py-1" href="company.html"><span class="block" data-menu-item>Company</span></a>
+        <a class="title overflow-hidden py-1" href="contact.html"><span class="block" data-menu-item>Contact</span></a>
+      </nav>
+      <div class="mt-10" data-menu-item>
+        <p class="text-white/70">hello@lintel.example</p>
+        <p class="text-white/70">+1 (555) 010-0142</p>
+      </div>
+    </div>
+
+  <main id="main">
+    <!-- Page hero -->
+    <section class="relative flex h-[62svh] min-h-[26rem] items-center justify-center overflow-clip bg-pine text-white" data-hero>
+      <div class="absolute inset-0" data-hero-media>
+        <img src="images/homes/glass-terrace.webp" alt="" width="2400" height="1500" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" data-hero-img />
+        <div class="absolute inset-0 bg-pine-deep/45"></div>
+      </div>
+      <div class="wrap relative pb-6 pt-24 text-center" data-hero-copy>
+        <h1 class="display mx-auto max-w-[18ch]" data-hero-title>Services</h1>
+      </div>
+    </section>
+
+    <!-- Service list -->
+    <section class="sheet on-light bg-white">
+      <div class="wrap pb-36 pt-24 lg:pt-32">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <h2 class="title max-w-[15ch]" data-lines>Pick the part you need help with</h2>
+          <p class="max-w-[38ch] text-moss" data-rise>Take one service or all six. The price is agreed before we start and does not move.</p>
+        </div>
+        <div class="mt-14 grid gap-5 md:grid-cols-2">
+          <a href="contact.html" class="group relative flex h-[24rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-white lg:h-[30rem]" data-door>
+            <span class="absolute inset-0 block" data-zoom><img src="images/homes/casa-alta.webp" alt="" width="1800" height="1200" loading="lazy" class="h-full w-full object-cover transition-transform duration-[1400ms] ease-door group-hover:scale-105" /></span>
+            <span class="absolute inset-0 bg-[linear-gradient(0deg,rgb(15_38_30/0.9),rgb(15_38_30/0)_64%)]"></span>
+            <span class="badge absolute right-5 top-5"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" /></svg></span>
+            <span class="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-3 p-7">
+              <span class="block max-w-[34ch]">
+                <span class="subtitle block text-[1.625rem]">Buying a home</span>
+                <span class="mt-2 block text-white/85">Search, viewings, survey and negotiation with one advisor.</span>
+              </span>
+              <span class="block">From $5,000</span>
+            </span>
+          </a>
+          <a href="contact.html" class="group relative flex h-[24rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-white lg:h-[30rem]" data-door>
+            <span class="absolute inset-0 block" data-zoom><img src="images/rooms/leather-lounge.webp" alt="" width="1600" height="1067" loading="lazy" class="h-full w-full object-cover transition-transform duration-[1400ms] ease-door group-hover:scale-105" /></span>
+            <span class="absolute inset-0 bg-[linear-gradient(0deg,rgb(15_38_30/0.9),rgb(15_38_30/0)_64%)]"></span>
+            <span class="badge absolute right-5 top-5"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" /></svg></span>
+            <span class="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-3 p-7">
+              <span class="block max-w-[34ch]">
+                <span class="subtitle block text-[1.625rem]">Rental care</span>
+                <span class="mt-2 block text-white/85">We find tenants, collect rent and send someone when the tap drips.</span>
+              </span>
+              <span class="block">From $480 a month</span>
+            </span>
+          </a>
+          <a href="contact.html" class="group relative flex h-[24rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-white lg:h-[30rem]" data-door>
+            <span class="absolute inset-0 block" data-zoom><img src="images/places/country-house.webp" alt="" width="1400" height="1050" loading="lazy" class="h-full w-full object-cover transition-transform duration-[1400ms] ease-door group-hover:scale-105" /></span>
+            <span class="absolute inset-0 bg-[linear-gradient(0deg,rgb(15_38_30/0.9),rgb(15_38_30/0)_64%)]"></span>
+            <span class="badge absolute right-5 top-5"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" /></svg></span>
+            <span class="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-3 p-7">
+              <span class="block max-w-[34ch]">
+                <span class="subtitle block text-[1.625rem]">Selling a home</span>
+                <span class="mt-2 block text-white/85">Honest price, good photographs and a weekly call until it is sold.</span>
+              </span>
+              <span class="block">From $4,500</span>
+            </span>
+          </a>
+          <a href="contact.html" class="group relative flex h-[24rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-white lg:h-[30rem]" data-door>
+            <span class="absolute inset-0 block" data-zoom><img src="images/homes/pavilion-house.webp" alt="" width="1800" height="1200" loading="lazy" class="h-full w-full object-cover transition-transform duration-[1400ms] ease-door group-hover:scale-105" /></span>
+            <span class="absolute inset-0 bg-[linear-gradient(0deg,rgb(15_38_30/0.9),rgb(15_38_30/0)_64%)]"></span>
+            <span class="badge absolute right-5 top-5"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" /></svg></span>
+            <span class="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-3 p-7">
+              <span class="block max-w-[34ch]">
+                <span class="subtitle block text-[1.625rem]">Finding a rental</span>
+                <span class="mt-2 block text-white/85">Three homes that fit, viewed in one day, with a lease you can read.</span>
+              </span>
+              <span class="block">From $900</span>
+            </span>
+          </a>
+          <a href="contact.html" class="group relative flex h-[24rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-white lg:h-[30rem]" data-door>
+            <span class="absolute inset-0 block" data-zoom><img src="images/places/keys.webp" alt="" width="2200" height="1400" loading="lazy" class="h-full w-full object-cover transition-transform duration-[1400ms] ease-door group-hover:scale-105" /></span>
+            <span class="absolute inset-0 bg-[linear-gradient(0deg,rgb(15_38_30/0.9),rgb(15_38_30/0)_64%)]"></span>
+            <span class="badge absolute right-5 top-5"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" /></svg></span>
+            <span class="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-3 p-7">
+              <span class="block max-w-[34ch]">
+                <span class="subtitle block text-[1.625rem]">Valuation</span>
+                <span class="mt-2 block text-white/85">An hour in your home and a written price range within two days.</span>
+              </span>
+              <span class="block">From $350</span>
+            </span>
+          </a>
+          <a href="contact.html" class="group relative flex h-[24rem] flex-col justify-end overflow-hidden rounded-[1.5rem] text-white lg:h-[30rem]" data-door>
+            <span class="absolute inset-0 block" data-zoom><img src="images/places/moving-in.webp" alt="" width="2200" height="1400" loading="lazy" class="h-full w-full object-cover transition-transform duration-[1400ms] ease-door group-hover:scale-105" /></span>
+            <span class="absolute inset-0 bg-[linear-gradient(0deg,rgb(15_38_30/0.9),rgb(15_38_30/0)_64%)]"></span>
+            <span class="badge absolute right-5 top-5"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8" /></svg></span>
+            <span class="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-3 p-7">
+              <span class="block max-w-[34ch]">
+                <span class="subtitle block text-[1.625rem]">Moving in</span>
+                <span class="mt-2 block text-white/85">Meters, movers, cleaning and a working boiler on the first evening.</span>
+              </span>
+              <span class="block">From $1,600</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brief form -->
+    <section class="sheet on-dark bg-pine text-white">
+      <div class="wrap grid gap-16 pb-32 pt-24 lg:grid-cols-[1fr_1.15fr] lg:gap-24 lg:pb-40 lg:pt-32">
+        <div class="flex flex-col justify-between gap-12">
+          <div>
+            <h2 class="title max-w-[14ch]" data-lines>Not sure which one you need?</h2>
+            <p class="mt-6 max-w-[42ch] text-white/80" data-rise>Describe your situation in a line or two. We will tell you which service fits, or if you can manage without us.</p>
+          </div>
+          <dl class="flex flex-wrap gap-x-14 gap-y-6" data-rise>
+            <div>
+              <dt class="text-[0.9375rem] text-white/70">Email</dt>
+              <dd class="mt-1 font-medium">hello@lintel.example</dd>
+            </div>
+            <div>
+              <dt class="text-[0.9375rem] text-white/70">Phone</dt>
+              <dd class="mt-1 font-medium">+1 (555) 010-0142</dd>
+            </div>
+          </dl>
+        </div>
+        <form class="grid gap-x-8 gap-y-8 sm:grid-cols-2" data-form>
+          <div class="field field-dark" data-rise>
+            <label for="brief-name">Name</label>
+            <input id="brief-name" name="name" type="text" autocomplete="name" placeholder="First and last name" required />
+          </div>
+          <div class="field field-dark" data-rise>
+            <label for="brief-email">Email</label>
+            <input id="brief-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field field-dark" data-rise>
+            <label for="brief-goal">I want to</label>
+            <select id="brief-goal" name="goal">
+              <option>Buy a home</option>
+              <option>Rent a home</option>
+              <option>Sell my home</option>
+              <option>Find out what my home is worth</option>
+            </select>
+          </div>
+          <div class="field field-dark" data-rise>
+            <label for="brief-place">Where</label>
+            <input id="brief-place" name="place" type="text" placeholder="City or area" />
+          </div>
+          <div class="field field-dark" data-rise>
+            <label for="brief-budget">Budget</label>
+            <input id="brief-budget" name="budget" type="text" inputmode="numeric" placeholder="$900,000" />
+          </div>
+          <div class="field field-dark" data-rise>
+            <label for="brief-date">Best day to talk</label>
+            <input id="brief-date" name="date" type="date" />
+          </div>
+          <div class="flex flex-col gap-4 sm:col-span-2" data-rise>
+            <button type="submit" class="btn btn-lime w-full sm:w-fit sm:min-w-52"><span class="roll"><span data-text="Send my brief">Send my brief</span></span></button>
+            <p class="form-note text-white/85" role="status" data-form-note></p>
+          </div>
+        </form>
+      </div>
+    </section>
+    <!-- Reviews -->
+    <section class="sheet on-light bg-white">
+      <div class="wrap pb-36 pt-24 lg:pt-32">
+        <div class="splide reviews" aria-label="What people say after moving in" data-reviews>
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <h2 class="title max-w-[16ch]" data-lines>What people say after moving in</h2>
+            <div class="splide__arrows flex gap-3" data-rise>
+              <button type="button" class="splide__arrow splide__arrow--prev round-btn" aria-label="Previous review">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16.5 10h-13M8.5 5l-5 5 5 5" /></svg>
+              </button>
+              <button type="button" class="splide__arrow splide__arrow--next round-btn" aria-label="Next review">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 10h13M11.5 5l5 5-5 5" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="splide__track mt-14" data-rise>
+            <ul class="splide__list">
+              <li class="splide__slide">
+                <figure class="review flex flex-col justify-between gap-12 rounded-[1.5rem] p-7 lg:p-9">
+                  <blockquote class="subtitle leading-[1.4]">They told us which house not to buy. We trusted every recommendation after that.</blockquote>
+                  <figcaption class="flex items-center gap-4">
+                    <img src="images/homes/larch-house-sm.webp" alt="" width="840" height="630" class="h-16 w-20 rounded-xl object-cover" />
+                    <span><span class="block font-medium">Hanna and Josh Pell</span><span class="block opacity-75">Bought in Bristol</span></span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="review flex flex-col justify-between gap-12 rounded-[1.5rem] p-7 lg:p-9">
+                  <blockquote class="subtitle leading-[1.4]">Four viewings in one day, all in the right order, with time to sit down in each one.</blockquote>
+                  <figcaption class="flex items-center gap-4">
+                    <img src="images/homes/white-court-sm.webp" alt="" width="840" height="630" class="h-16 w-20 rounded-xl object-cover" />
+                    <span><span class="block font-medium">Inês Caldeira</span><span class="block opacity-75">Bought in Alicante</span></span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="review flex flex-col justify-between gap-12 rounded-[1.5rem] p-7 lg:p-9">
+                  <blockquote class="subtitle leading-[1.4]">I was nervous about selling. Our advisor called every Friday, even when there was no news.</blockquote>
+                  <figcaption class="flex items-center gap-4">
+                    <img src="images/homes/long-lawn-sm.webp" alt="" width="840" height="630" class="h-16 w-20 rounded-xl object-cover" />
+                    <span><span class="block font-medium">Marcus Reed</span><span class="block opacity-75">Sold in Southampton</span></span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="review flex flex-col justify-between gap-12 rounded-[1.5rem] p-7 lg:p-9">
+                  <blockquote class="subtitle leading-[1.4]">The lease was one clear page. I moved in with a suitcase and the kettle was already there.</blockquote>
+                  <figcaption class="flex items-center gap-4">
+                    <img src="images/homes/casa-cubo-sm.webp" alt="" width="840" height="630" class="h-16 w-20 rounded-xl object-cover" />
+                    <span><span class="block font-medium">Tomás Vidal</span><span class="block opacity-75">Rents in Loulé</span></span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="review flex flex-col justify-between gap-12 rounded-[1.5rem] p-7 lg:p-9">
+                  <blockquote class="subtitle leading-[1.4]">We bought from another continent. The video walk was so honest that nothing surprised us on arrival.</blockquote>
+                  <figcaption class="flex items-center gap-4">
+                    <img src="images/homes/palm-veranda-sm.webp" alt="" width="840" height="630" class="h-16 w-20 rounded-xl object-cover" />
+                    <span><span class="block font-medium">Priya and Dan Whitlock</span><span class="block opacity-75">Bought in Brisbane</span></span>
+                  </figcaption>
+                </figure>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Questions -->
+    <section class="sheet on-light bg-white">
+      <div class="wrap pb-36 pt-24 lg:pt-32">
+        <h2 class="title text-center" data-lines>Questions we hear first</h2>
+        <div class="mx-auto mt-14 max-w-[46rem] space-y-3" data-faq>
+          <div class="rounded-2xl bg-mist" data-rise>
+            <h3>
+              <button type="button" class="flex w-full items-center justify-between gap-6 px-6 py-5 text-left text-lg font-medium" aria-expanded="false" aria-controls="faq-1" data-faq-button>
+                Can I use only one service?
+                <svg class="faq-icon shrink-0" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 2v14M2 9h14" /></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-1"><p class="max-w-[60ch] px-6 pb-6 text-moss">Yes. Many people come to us only for a valuation or for help with one viewing.</p></div>
+          </div>
+          <div class="rounded-2xl bg-mist" data-rise>
+            <h3>
+              <button type="button" class="flex w-full items-center justify-between gap-6 px-6 py-5 text-left text-lg font-medium" aria-expanded="false" aria-controls="faq-2" data-faq-button>
+                When do I pay?
+                <svg class="faq-icon shrink-0" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 2v14M2 9h14" /></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-2"><p class="max-w-[60ch] px-6 pb-6 text-moss">A quarter when we start and the rest on the day you get your keys. Rental care is billed monthly.</p></div>
+          </div>
+          <div class="rounded-2xl bg-mist" data-rise>
+            <h3>
+              <button type="button" class="flex w-full items-center justify-between gap-6 px-6 py-5 text-left text-lg font-medium" aria-expanded="false" aria-controls="faq-3" data-faq-button>
+                Do you look after homes you did not sell?
+                <svg class="faq-icon shrink-0" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 2v14M2 9h14" /></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-3"><p class="max-w-[60ch] px-6 pb-6 text-moss">Yes, once we have walked through the home and written our condition report.</p></div>
+          </div>
+          <div class="rounded-2xl bg-mist" data-rise>
+            <h3>
+              <button type="button" class="flex w-full items-center justify-between gap-6 px-6 py-5 text-left text-lg font-medium" aria-expanded="false" aria-controls="faq-4" data-faq-button>
+                What if I change my mind?
+                <svg class="faq-icon shrink-0" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 2v14M2 9h14" /></svg>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-4"><p class="max-w-[60ch] px-6 pb-6 text-moss">Tell us before an offer is made and you pay only the first quarter.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <!-- Closing call to action -->
+    <section class="sheet on-dark bg-pine text-white" data-parallax-wrap>
+      <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img src="images/places/dusk-pool.webp" alt="" width="2400" height="1500" loading="lazy" class="absolute inset-x-0 -top-[12%] h-[124%] w-full max-w-none object-cover" data-parallax />
+        <div class="absolute inset-0 bg-pine-deep/45"></div>
+      </div>
+      <div class="wrap relative flex min-h-[88svh] flex-col items-center justify-center pb-36 pt-28 text-center">
+        <h2 class="display max-w-[14ch]" data-lines>Ready to see one in person?</h2>
+        <p class="mt-7 max-w-[46ch] text-balance text-lg text-white" data-rise>Pick a home and a day. An advisor meets you at the door and stays as long as you need.</p>
+        <div class="mt-9" data-rise>
+          <a href="contact.html" class="btn btn-lime"><span class="roll"><span data-text="Book a viewing">Book a viewing</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer: a plain lime beam, then the white sheet slides over it -->
+    <footer>
+      <div class="sheet h-[7.5rem] bg-lime" aria-hidden="true"></div>
+
+      <div class="sheet on-light bg-white">
+        <div class="wrap pb-6 pt-14 lg:pt-16">
+          <div class="grid gap-12 lg:grid-cols-[1fr_3fr] lg:gap-10 xl:grid-cols-[1.1fr_2fr]" data-rise>
+            <a href="index.html" class="loader-logo justify-self-start self-start" aria-label="Lintel, home page">
+              <svg class="text-pine" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M0 3h28v5H0zM3 11h6v14H3zM19 11h6v14h-6z" /></svg>
+              <span>Lintel</span>
+            </a>
+            <div class="grid grid-cols-[0.9fr_1.1fr] gap-x-5 gap-y-10 md:gap-x-5 xl:gap-x-8 md:grid-cols-[1fr_1fr_1.35fr_1.35fr]">
+              <nav aria-labelledby="footer-homes">
+                <h2 class="font-medium" id="footer-homes">Homes</h2>
+                <ul class="mt-4 space-y-2">
+                  <li><a class="footer-link" href="property.html">All homes</a></li>
+                  <li><a class="footer-link" href="property.html?deal=buy">Homes to buy</a></li>
+                  <li><a class="footer-link" href="property.html?deal=rent">Homes to rent</a></li>
+                  <li><a class="footer-link" href="property.html#saved">Saved homes</a></li>
+                </ul>
+              </nav>
+              <nav aria-labelledby="footer-lintel">
+                <h2 class="font-medium" id="footer-lintel">Lintel</h2>
+                <ul class="mt-4 space-y-2">
+                  <li><a class="footer-link" href="service.html">Services</a></li>
+                  <li><a class="footer-link" href="company.html">Company</a></li>
+                  <li><a class="footer-link" href="contact.html">Contact</a></li>
+                </ul>
+              </nav>
+              <div>
+                <h2 class="font-medium">Lisbon office</h2>
+                <p class="mt-4 text-moss">Chiado, Lisbon</p>
+                <p class="mt-2 text-moss">Monday to Friday,<br />9:00 to 18:00</p>
+              </div>
+              <div>
+                <h2 class="font-medium">Copenhagen office</h2>
+                <p class="mt-4 text-moss">Nørrebro, Copenhagen</p>
+                <p class="mt-2 text-moss">Monday to Saturday,<br />9:00 to 17:00</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12 flex flex-col gap-2 border-t border-line pt-5 text-[0.9375rem] text-moss lg:flex-row lg:items-center lg:justify-between">
+            <p>© 2026 Lintel. All rights reserved</p>
+            <p>Design and build by <a class="link font-medium text-pine" href="https://alnoman.vercel.app/" target="_blank" rel="noopener">Abdullah Al Noman</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/vendor/ScrollTrigger.min.js"></script>
+    <script src="js/vendor/SplitText.min.js"></script>
+    <script src="js/vendor/CustomEase.min.js"></script>
+    <script src="js/vendor/Flip.min.js"></script>
+    <script src="js/vendor/splide.min.js"></script>
+    <script src="js/vendor/lenis.min.js"></script>
+    <script src="js/homes.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

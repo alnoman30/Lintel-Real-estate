@@ -1,0 +1,15 @@
+{
+  "name": "lintel-real-estate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Real estate website: HTML, Tailwind CSS, GSAP, Splide.js and Lenis",
+  "author": "Abdullah Al Noman (https://alnoman.vercel.app/)",
+  "scripts": {
+    "dev": "tailwindcss -i src/input.css -o css/style.css --watch",
+    "build": "tailwindcss -i src/input.css -o css/style.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

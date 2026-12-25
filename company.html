@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Company | Lintel</title>
+    <meta name="description" content="Who we are, how we work and the four advisors who open the door for you." />
+    <meta name="theme-color" content="#17382c" />
+    <meta property="og:title" content="Company | Lintel" />
+    <meta property="og:description" content="Who we are, how we work and the four advisors who open the door for you." />
+    <meta property="og:image" content="images/poster.jpg" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/splide-core.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      /* Runs before first paint: shows the preloader and hides content that animates in.
+         If the main script never starts, everything is shown again after four seconds. */
+      (function (root) {
+        root.classList.add("js", "loading");
+        try {
+          var visit = performance.getEntriesByType("navigation")[0];
+          if (sessionStorage.getItem("lintel-page") || (visit && visit.type === "back_forward")) root.classList.add("loading-fast");
+        } catch (e) {}
+        setTimeout(function () {
+          if (!window.lintelReady) root.classList.remove("js", "loading");
+        }, 4000);
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="sr-only z-[70] rounded-full bg-lime px-5 py-3 text-pine-deep focus:not-sr-only focus:fixed focus:left-4 focus:top-4">Skip to content</a>
+
+    <!-- Preloader, also used as a short fade between pages -->
+    <div class="loader" data-loader aria-hidden="true">
+      <div class="loader-logo">
+        <svg viewBox="0 0 28 28" fill="currentColor"><path d="M0 3h28v5H0zM3 11h6v14H3zM19 11h6v14h-6z" /></svg>
+        <span>Lintel</span>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header" data-header>
+      <div class="wrap flex h-20 items-center justify-between gap-6">
+        <a href="index.html" class="flex items-center gap-3" aria-label="Lintel, home page">
+          <svg class="brand-mark w-7" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M0 3h28v5H0zM3 11h6v14H3zM19 11h6v14h-6z" /></svg>
+          <span class="text-2xl font-medium tracking-[-0.04em]">Lintel</span>
+        </a>
+
+        <nav class="hidden items-center gap-9 text-[0.9688rem] font-medium lg:flex" aria-label="Main">
+          <a class="nav-link" href="property.html">Property</a>
+          <a class="nav-link" href="service.html">Services</a>
+          <a class="nav-link" href="company.html" aria-current="page">Company</a>
+          <a class="nav-link" href="contact.html">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-5">
+          <a href="property.html#saved" class="relative grid size-11 place-items-center" aria-label="Saved homes" data-saved-link>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 20S3.5 15 3.5 8.9A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.5 2.4C20.5 15 12 20 12 20Z" /></svg>
+            <span class="absolute right-0 top-0 grid h-5 min-w-5 place-items-center rounded-full bg-lime px-1 text-xs font-semibold text-pine-deep" data-saved-count>0</span>
+          </a>
+          <a href="contact.html" class="btn btn-lime max-sm:hidden"><span class="roll"><span data-text="Book a viewing">Book a viewing</span></span></a>
+          <button type="button" class="grid size-11 place-items-center lg:hidden" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-menu-button>
+            <span class="relative block h-3 w-6" aria-hidden="true">
+              <i class="absolute left-0 top-0 block h-0.5 w-full bg-current" data-bar></i>
+              <i class="absolute bottom-0 left-0 block h-0.5 w-full bg-current" data-bar></i>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Small screen menu -->
+    <div class="menu" id="menu" data-menu data-lenis-prevent>
+      <nav class="flex flex-col gap-1" aria-label="Small screen">
+        <a class="title overflow-hidden py-1" href="index.html"><span class="block" data-menu-item>Home</span></a>
+        <a class="title overflow-hidden py-1" href="property.html"><span class="block" data-menu-item>Property</span></a>
+        <a class="title overflow-hidden py-1" href="service.html"><span class="block" data-menu-item>Services</span></a>
+        <a class="title overflow-hidden py-1" href="company.html"><span class="block" data-menu-item>Company</span></a>
+        <a class="title overflow-hidden py-1" href="contact.html"><span class="block" data-menu-item>Contact</span></a>
+      </nav>
+      <div class="mt-10" data-menu-item>
+        <p class="text-white/70">hello@lintel.example</p>
+        <p class="text-white/70">+1 (555) 010-0142</p>
+      </div>
+    </div>
+
+  <main id="main">
+    <!-- Page hero -->
+    <section class="relative flex h-[62svh] min-h-[26rem] items-center justify-center overflow-clip bg-pine text-white" data-hero>
+      <div class="absolute inset-0" data-hero-media>
+        <img src="images/places/evening-court.webp" alt="" width="2400" height="1500" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" data-hero-img />
+        <div class="absolute inset-0 bg-pine-deep/45"></div>
+      </div>
+      <div class="wrap relative pb-6 pt-24 text-center" data-hero-copy>
+        <h1 class="display mx-auto max-w-[18ch]" data-hero-title>Our company</h1>
+      </div>
+    </section>
+
+    <!-- Story -->
+    <section class="sheet on-light bg-white">
+      <div class="wrap pb-28 pt-24 lg:pb-32 lg:pt-32">
+        <h2 class="title max-w-[21ch]" data-lines>A lintel holds the wall up so the door can open</h2>
+        <div class="mt-14 grid gap-12 lg:ml-auto lg:w-[72%]">
+          <p class="subtitle leading-[1.45] lg:text-[1.625rem]" data-lines>It is the quiet part of a doorway, and it is the job we wanted. We carry the search, the numbers and the paperwork, and you get to think about where the sofa goes.</p>
+          <div class="grid gap-10 sm:grid-cols-2">
+            <div data-rise>
+              <h3 class="subtitle">What we do</h3>
+              <p class="mt-3 text-moss">Help people buy, rent and sell homes with one advisor, one plan and no handovers halfway through.</p>
+            </div>
+            <div data-rise>
+              <h3 class="subtitle">What we will not do</h3>
+              <p class="mt-3 text-moss">List a home we have not walked through, or call a box room a bedroom.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wide photo -->
+    <section class="sheet h-[58svh] bg-pine lg:h-[86svh]" data-parallax-wrap>
+      <img src="images/places/courtyard.webp" alt="Dining table beside a glass wall that opens to a sunny courtyard" width="2200" height="1400" loading="lazy" class="absolute inset-x-0 -top-[12%] h-[124%] w-full max-w-none object-cover" data-parallax />
+    </section>
+
+    <!-- Numbers -->
+    <section class="sheet on-light bg-white">
+      <div class="wrap pb-32 pt-24 lg:pb-40 lg:pt-32">
+        <div class="flex flex-wrap items-end justify-between gap-8">
+          <h2 class="title max-w-[16ch]" data-lines>A small list, on purpose</h2>
+          <p class="max-w-[38ch] text-moss" data-rise>We keep the list short enough that every advisor knows every home on it.</p>
+        </div>
+        <dl class="mt-16 grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-4">
+          <div class="flex flex-col-reverse justify-end" data-rise>
+            <dt class="mt-3">homes on the list today</dt>
+            <dd class="display text-pine" data-count="homes">12</dd>
+          </div>
+          <div class="flex flex-col-reverse justify-end" data-rise>
+            <dt class="mt-3">countries they are in</dt>
+            <dd class="display text-pine" data-count="countries">8</dd>
+          </div>
+          <div class="flex flex-col-reverse justify-end" data-rise>
+            <dt class="mt-3">bedrooms to choose from</dt>
+            <dd class="display text-pine" data-count="beds">46</dd>
+          </div>
+          <div class="flex flex-col-reverse justify-end" data-rise>
+            <dt class="mt-3">advisor per client</dt>
+            <dd class="display text-pine">1</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Family photo with card -->
+    <section class="sheet on-light bg-mist lg:min-h-[46rem]" data-parallax-wrap>
+      <div class="relative h-[56svh] overflow-hidden lg:absolute lg:inset-0 lg:h-full">
+        <img src="images/places/family.webp" alt="Father laughing in the garden with two small children on his shoulders" width="1800" height="1200" loading="lazy" class="absolute inset-x-0 -top-[10%] h-[120%] w-full max-w-none object-cover object-[50%_30%]" data-parallax />
+      </div>
+      <div class="wrap relative flex items-center justify-start max-lg:-mt-16 max-lg:pb-28 lg:min-h-[46rem]">
+        <div class="w-full rounded-[1.75rem] bg-white p-7 sm:p-10 lg:max-w-[27rem]" data-door>
+          <h2 class="title text-[clamp(2rem,3vw,2.875rem)]">Homes are for Tuesdays too</h2>
+          <p class="mt-5 text-moss">Anyone can show you a pool at sunset. We also check the school run, the water pressure and where the bikes go.</p>
+          <a href="contact.html" class="btn btn-line mt-8"><span class="roll"><span data-text="Talk to an advisor">Talk to an advisor</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How we work -->
+    <section class="sheet on-light bg-mist">
+      <div class="wrap pb-32 pt-24 lg:pb-40 lg:pt-32">
+        <h2 class="title mx-auto max-w-[18ch] text-center" data-lines>What you can hold us to</h2>
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-[1.25rem] bg-white p-7" data-rise>
+            <svg class="w-11 text-pine" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 20 22 7l16 13M10 17v20h24V17M18 37V25h8v12" /></svg>
+            <h3 class="subtitle mt-12">We walk it first</h3>
+            <p class="mt-3 text-moss">No home is listed before an advisor has spent an hour inside.</p>
+          </div>
+          <div class="rounded-[1.25rem] bg-white p-7" data-rise>
+            <svg class="w-11 text-pine" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 5h18l7 7v27H10zM28 5v7h7M16 20h13M16 27h13M16 34h8" /></svg>
+            <h3 class="subtitle mt-12">Faults in writing</h3>
+            <p class="mt-3 text-moss">You get a list of what is wrong with a home along with the floor plan.</p>
+          </div>
+          <div class="rounded-[1.25rem] bg-white p-7" data-rise>
+            <svg class="w-11 text-pine" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="22" cy="15" r="8" /><path d="M7 39c1-9 7-13 15-13s14 4 15 13" /></svg>
+            <h3 class="subtitle mt-12">One person</h3>
+            <p class="mt-3 text-moss">The advisor you meet on day one is the one who hands you the key.</p>
+          </div>
+          <div class="rounded-[1.25rem] bg-white p-7" data-rise>
+            <svg class="w-11 text-pine" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 8h28v28H8zM8 16h28M15 4v8M29 4v8M15 26l5 5 9-10" /></svg>
+            <h3 class="subtitle mt-12">A call every week</h3>
+            <p class="mt-3 text-moss">Same day, same time, even in the weeks when nothing has moved.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="sheet on-light bg-white">
+      <div class="wrap pb-24 pt-24 lg:pt-32">
+        <h2 class="title max-w-[16ch]" data-lines>The people who open the door</h2>
+        <ul class="mt-14 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="group">
+            <div class="overflow-hidden rounded-[1.25rem]" data-door><img src="images/people/advisor-1.webp" alt="Portrait of Amara Osei" width="900" height="1100" loading="lazy" class="aspect-[9/11] w-full object-cover transition-transform duration-[1400ms] ease-door group-hover:scale-105" /></div>
+            <h3 class="subtitle mt-5" data-rise>Amara Osei</h3>
+            <p class="text-moss" data-rise>Buying, Spain and Portugal</p>
+          </li>
+          <li class="group">
+            <div class="overflow-hidden rounded-[1.25rem]" data-door><img src="images/people/advisor-2.webp" alt="Portrait of Luka Marin" width="900" height="1100" loading="lazy" class="aspect-[9/11] w-full object-cover transition-transform duration-[1400ms] ease-door group-hover:scale-105" /></div>
+            <h3 class="subtitle mt-5" data-rise>Luka Marin</h3>
+            <p class="text-moss" data-rise>Buying, UK and Denmark</p>
+          </li>
+          <li class="group">
+            <div class="overflow-hidden rounded-[1.25rem]" data-door><img src="images/people/advisor-3.webp" alt="Portrait of Nadia Rahman" width="900" height="1100" loading="lazy" class="aspect-[9/11] w-full object-cover transition-transform duration-[1400ms] ease-door group-hover:scale-105" /></div>
+            <h3 class="subtitle mt-5" data-rise>Nadia Rahman</h3>
+            <p class="text-moss" data-rise>Rentals, all countries</p>
+          </li>
+          <li class="group">
+            <div class="overflow-hidden rounded-[1.25rem]" data-door><img src="images/people/advisor-4.webp" alt="Portrait of Theo Lindqvist" width="900" height="1100" loading="lazy" class="aspect-[9/11] w-full object-cover transition-transform duration-[1400ms] ease-door group-hover:scale-105" /></div>
+            <h3 class="subtitle mt-5" data-rise>Theo Lindqvist</h3>
+            <p class="text-moss" data-rise>Surveys and pricing</p>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Places marquee -->
+      <div class="overflow-hidden pb-32 pt-6 lg:pb-40" data-marquee aria-label="Places we work in" role="group">
+        <div class="flex w-max items-center" data-marquee-track></div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="sheet on-light bg-white">
+      <div class="wrap pb-36 pt-24 lg:pt-32">
+        <div class="splide reviews" aria-label="What people say after moving in" data-reviews>
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <h2 class="title max-w-[16ch]" data-lines>What people say after moving in</h2>
+            <div class="splide__arrows flex gap-3" data-rise>
+              <button type="button" class="splide__arrow splide__arrow--prev round-btn" aria-label="Previous review">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16.5 10h-13M8.5 5l-5 5 5 5" /></svg>
+              </button>
+              <button type="button" class="splide__arrow splide__arrow--next round-btn" aria-label="Next review">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 10h13M11.5 5l5 5-5 5" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="splide__track mt-14" data-rise>
+            <ul class="splide__list">
+              <li class="splide__slide">
+                <figure class="review flex flex-col justify-between gap-12 rounded-[1.5rem] p-7 lg:p-9">
+                  <blockquote class="subtitle leading-[1.4]">They told us which house not to buy. We trusted every recommendation after that.</blockquote>
+                  <figcaption class="flex items-center gap-4">
+                    <img src="images/homes/larch-house-sm.webp" alt="" width="840" height="630" class="h-16 w-20 rounded-xl object-cover" />
+                    <span><span class="block font-medium">Hanna and Josh Pell</span><span class="block opacity-75">Bought in Bristol</span></span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="review flex flex-col justify-between gap-12 rounded-[1.5rem] p-7 lg:p-9">
+                  <blockquote class="subtitle leading-[1.4]">Four viewings in one day, all in the right order, with time to sit down in each one.</blockquote>
+                  <figcaption class="flex items-center gap-4">
+                    <img src="images/homes/white-court-sm.webp" alt="" width="840" height="630" class="h-16 w-20 rounded-xl object-cover" />
+                    <span><span class="block font-medium">Inês Caldeira</span><span class="block opacity-75">Bought in Alicante</span></span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="review flex flex-col justify-between gap-12 rounded-[1.5rem] p-7 lg:p-9">
+                  <blockquote class="subtitle leading-[1.4]">I was nervous about selling. Our advisor called every Friday, even when there was no news.</blockquote>
+                  <figcaption class="flex items-center gap-4">
+                    <img src="images/homes/long-lawn-sm.webp" alt="" width="840" height="630" class="h-16 w-20 rounded-xl object-cover" />
+                    <span><span class="block font-medium">Marcus Reed</span><span class="block opacity-75">Sold in Southampton</span></span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="review flex flex-col justify-between gap-12 rounded-[1.5rem] p-7 lg:p-9">
+                  <blockquote class="subtitle leading-[1.4]">The lease was one clear page. I moved in with a suitcase and the kettle was already there.</blockquote>
+                  <figcaption class="flex items-center gap-4">
+                    <img src="images/homes/casa-cubo-sm.webp" alt="" width="840" height="630" class="h-16 w-20 rounded-xl object-cover" />
+                    <span><span class="block font-medium">Tomás Vidal</span><span class="block opacity-75">Rents in Loulé</span></span>
+                  </figcaption>
+                </figure>
+              </li>
+              <li class="splide__slide">
+                <figure class="review flex flex-col justify-between gap-12 rounded-[1.5rem] p-7 lg:p-9">
+                  <blockquote class="subtitle leading-[1.4]">We bought from another continent. The video walk was so honest that nothing surprised us on arrival.</blockquote>
+                  <figcaption class="flex items-center gap-4">
+                    <img src="images/homes/palm-veranda-sm.webp" alt="" width="840" height="630" class="h-16 w-20 rounded-xl object-cover" />
+                    <span><span class="block font-medium">Priya and Dan Whitlock</span><span class="block opacity-75">Bought in Brisbane</span></span>
+                  </figcaption>
+                </figure>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <!-- Closing call to action -->
+    <section class="sheet on-dark bg-pine text-white" data-parallax-wrap>
+      <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img src="images/places/dusk-pool.webp" alt="" width="2400" height="1500" loading="lazy" class="absolute inset-x-0 -top-[12%] h-[124%] w-full max-w-none object-cover" data-parallax />
+        <div class="absolute inset-0 bg-pine-deep/45"></div>
+      </div>
+      <div class="wrap relative flex min-h-[88svh] flex-col items-center justify-center pb-36 pt-28 text-center">
+        <h2 class="display max-w-[14ch]" data-lines>Ready to see one in person?</h2>
+        <p class="mt-7 max-w-[46ch] text-balance text-lg text-white" data-rise>Pick a home and a day. An advisor meets you at the door and stays as long as you need.</p>
+        <div class="mt-9" data-rise>
+          <a href="contact.html" class="btn btn-lime"><span class="roll"><span data-text="Book a viewing">Book a viewing</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer: a plain lime beam, then the white sheet slides over it -->
+    <footer>
+      <div class="sheet h-[7.5rem] bg-lime" aria-hidden="true"></div>
+
+      <div class="sheet on-light bg-white">
+        <div class="wrap pb-6 pt-14 lg:pt-16">
+          <div class="grid gap-12 lg:grid-cols-[1fr_3fr] lg:gap-10 xl:grid-cols-[1.1fr_2fr]" data-rise>
+            <a href="index.html" class="loader-logo justify-self-start self-start" aria-label="Lintel, home page">
+              <svg class="text-pine" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true"><path d="M0 3h28v5H0zM3 11h6v14H3zM19 11h6v14h-6z" /></svg>
+              <span>Lintel</span>
+            </a>
+            <div class="grid grid-cols-[0.9fr_1.1fr] gap-x-5 gap-y-10 md:gap-x-5 xl:gap-x-8 md:grid-cols-[1fr_1fr_1.35fr_1.35fr]">
+              <nav aria-labelledby="footer-homes">
+                <h2 class="font-medium" id="footer-homes">Homes</h2>
+                <ul class="mt-4 space-y-2">
+                  <li><a class="footer-link" href="property.html">All homes</a></li>
+                  <li><a class="footer-link" href="property.html?deal=buy">Homes to buy</a></li>
+                  <li><a class="footer-link" href="property.html?deal=rent">Homes to rent</a></li>
+                  <li><a class="footer-link" href="property.html#saved">Saved homes</a></li>
+                </ul>
+              </nav>
+              <nav aria-labelledby="footer-lintel">
+                <h2 class="font-medium" id="footer-lintel">Lintel</h2>
+                <ul class="mt-4 space-y-2">
+                  <li><a class="footer-link" href="service.html">Services</a></li>
+                  <li><a class="footer-link" href="company.html">Company</a></li>
+                  <li><a class="footer-link" href="contact.html">Contact</a></li>
+                </ul>
+              </nav>
+              <div>
+                <h2 class="font-medium">Lisbon office</h2>
+                <p class="mt-4 text-moss">Chiado, Lisbon</p>
+                <p class="mt-2 text-moss">Monday to Friday,<br />9:00 to 18:00</p>
+              </div>
+              <div>
+                <h2 class="font-medium">Copenhagen office</h2>
+                <p class="mt-4 text-moss">Nørrebro, Copenhagen</p>
+                <p class="mt-2 text-moss">Monday to Saturday,<br />9:00 to 17:00</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12 flex flex-col gap-2 border-t border-line pt-5 text-[0.9375rem] text-moss lg:flex-row lg:items-center lg:justify-between">
+            <p>© 2026 Lintel. All rights reserved</p>
+            <p>Design and build by <a class="link font-medium text-pine" href="https://alnoman.vercel.app/" target="_blank" rel="noopener">Abdullah Al Noman</a></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/vendor/ScrollTrigger.min.js"></script>
+    <script src="js/vendor/SplitText.min.js"></script>
+    <script src="js/vendor/CustomEase.min.js"></script>
+    <script src="js/vendor/Flip.min.js"></script>
+    <script src="js/vendor/splide.min.js"></script>
+    <script src="js/vendor/lenis.min.js"></script>
+    <script src="js/homes.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

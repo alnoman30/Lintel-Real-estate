@@ -1,0 +1,704 @@
+@import "tailwindcss" source(none);
+@source "../*.html";
+@source "../js/*.js";
+
+@font-face {
+  font-family: "Host Grotesk";
+  src: url("../fonts/host-grotesk.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --font-sans: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --color-pine: #17382c;
+  --color-pine-deep: #0f261e;
+  --color-lime: #d6f74c;
+  --color-mist: #f3f4ef;
+  --color-ink: #12201a;
+  --color-moss: #56655d;
+  --color-line: #dcdfd8;
+
+  /* The one easing used by CSS. js/main.js registers the same curve as "door". */
+  --ease-door: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: #fff;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    overflow-x: clip;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  button,
+  [type="submit"],
+  select,
+  summary {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-pine-deep);
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 82.5rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 3.4vw, 3rem);
+  }
+
+  /* Every section slides over the one before it with a rounded top edge */
+  .sheet {
+    position: relative;
+    margin-top: -2.5rem;
+    border-radius: 2.5rem 2.5rem 0 0;
+    overflow: clip;
+  }
+
+  /* ---------- Type ---------- */
+  .display {
+    font-weight: 300;
+    font-size: clamp(2.75rem, 6.1vw, 6rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+  }
+  .title {
+    font-weight: 300;
+    font-size: clamp(2.125rem, 4.1vw, 3.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+  }
+  .subtitle {
+    font-weight: 400;
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+    font-size: 0.9688rem;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+    transition:
+      background-color 0.5s var(--ease-door),
+      color 0.5s var(--ease-door),
+      border-color 0.5s var(--ease-door);
+  }
+  .btn-lime {
+    background: var(--color-lime);
+    color: var(--color-pine-deep);
+  }
+  .btn-pine {
+    background: var(--color-pine);
+    color: #fff;
+  }
+  .btn-line {
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+  }
+  @media (hover: hover) {
+    .btn-lime:hover {
+      background: #fff;
+    }
+    .on-light .btn-lime:hover,
+    .is-solid .btn-lime:hover {
+      background: var(--color-pine);
+      color: #fff;
+    }
+    .btn-pine:hover {
+      background: var(--color-lime);
+      color: var(--color-pine-deep);
+    }
+    /* On the lime search bar a lime hover would disappear, so it turns white */
+    .bg-lime .btn-pine:hover {
+      background: #fff;
+      color: var(--color-pine-deep);
+    }
+    .btn-line:hover {
+      border-color: var(--color-pine);
+      background: var(--color-pine);
+      color: #fff;
+    }
+  }
+
+  /* Label rolls up and is replaced by its copy on hover */
+  .roll {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+  .roll > span {
+    position: relative;
+    display: block;
+    transition: transform 0.6s var(--ease-door);
+  }
+  .roll > span::after {
+    content: attr(data-text) / "";
+    position: absolute;
+    left: 0;
+    top: 100%;
+  }
+  @media (hover: hover) {
+    :is(a, button):hover > .roll > span {
+      transform: translateY(-100%);
+    }
+  }
+
+  .link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    transition: background-size 0.6s var(--ease-door);
+  }
+  @media (hover: hover) {
+    .link:hover {
+      background-position: 100% 100%;
+      background-size: 0 1px;
+    }
+  }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    color: #fff;
+    transition:
+      transform 0.7s var(--ease-door),
+      background-color 0.5s var(--ease-door),
+      color 0.5s var(--ease-door);
+  }
+  .site-header.is-solid {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .site-header.is-solid .brand-mark {
+    color: var(--color-pine);
+  }
+  .site-header.is-hidden {
+    transform: translateY(-100%);
+  }
+  .brand-mark {
+    color: var(--color-lime);
+    transition: color 0.5s var(--ease-door);
+  }
+  .nav-link {
+    position: relative;
+    padding-block: 0.5rem;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0.25rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.6s var(--ease-door);
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current="page"]::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 7rem 1.25rem 2rem;
+    background: var(--color-pine);
+    color: #fff;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    overflow-y: auto;
+  }
+
+  /* ---------- Preloader and page fade ---------- */
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: var(--color-lime);
+    color: var(--color-pine);
+    opacity: 0;
+    visibility: hidden;
+  }
+  .loading .loader {
+    opacity: 1;
+    visibility: visible;
+  }
+  .loader-logo {
+    display: flex;
+    align-items: center;
+    gap: 1.125rem;
+    font-size: clamp(2.75rem, 5vw, 4.25rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  .loader-logo svg {
+    width: 1.05em;
+  }
+  .loading:not(.loading-fast) .loader-logo {
+    animation: loader-in 0.8s ease-out both;
+  }
+
+  /* ---------- Hidden until js/main.js animates them ---------- */
+  .js [data-rise] {
+    opacity: 0;
+  }
+  .js [data-lines],
+  .js [data-door],
+  .js [data-hero-media],
+  .js [data-hero-title],
+  .js [data-hero-item] {
+    visibility: hidden;
+  }
+  .line {
+    padding-bottom: 0.14em;
+  }
+  .line-mask {
+    margin-bottom: -0.14em;
+  }
+
+  /* ---------- Forms ---------- */
+  .field label,
+  .field legend {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .field input,
+  .field select,
+  .field .select-button,
+  .field textarea {
+    width: 100%;
+    font-size: 1.0625rem;
+    background-color: transparent;
+    border-radius: 0;
+    appearance: none;
+    outline-offset: 3px;
+  }
+  .field select,
+  .field .select-button {
+    padding-right: 1.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2312201a' stroke-width='1.6'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.25rem center;
+  }
+  .field option {
+    background: #fff;
+    color: var(--color-ink);
+  }
+
+  /* Dropdown drawn by the site. Touch screens keep the phone's own picker. */
+  .select-button {
+    display: block;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .select-native {
+    display: none;
+  }
+  .select-list {
+    position: absolute;
+    top: 0; /* js/main.js moves it on open. Without this the hidden list adds empty space under the footer */
+    left: 0;
+    z-index: 70;
+    visibility: hidden;
+    max-height: 19rem;
+    padding: 0.4rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 1.125rem;
+    color: var(--color-ink);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+  .select-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.75rem;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background-color 0.3s var(--ease-door);
+  }
+  .select-list li.is-active {
+    background: var(--color-lime);
+    color: var(--color-pine-deep);
+  }
+  .select-list li[aria-selected="true"] {
+    font-weight: 500;
+  }
+  .select-list li[aria-selected="true"]::after {
+    content: "";
+    flex: none;
+    width: 0.8rem;
+    height: 0.45rem;
+    margin-top: -0.25rem;
+    border: solid currentColor;
+    border-width: 0 0 1.6px 1.6px;
+    rotate: -45deg;
+  }
+
+  .field-dark input,
+  .field-dark select,
+  .field-dark .select-button,
+  .field-dark textarea {
+    height: 3rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.32);
+    transition: border-color 0.5s var(--ease-door);
+  }
+  .field-dark :is(input, select, .select-button, textarea):is(:hover, :focus, [aria-expanded="true"]) {
+    border-color: var(--color-lime);
+  }
+  .field-dark select,
+  .field-dark .select-button {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23ffffff' stroke-width='1.6'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E");
+  }
+  .field-dark ::placeholder {
+    color: rgb(255 255 255 / 0.62);
+  }
+  .field-dark input[type="date"] {
+    color-scheme: dark;
+  }
+
+  .field-box input,
+  .field-box select,
+  .field-box .select-button,
+  .field-box textarea {
+    margin-top: 0.5rem;
+    padding: 0.875rem 1.125rem;
+    background-color: #fff;
+    border: 1px solid var(--color-line);
+    border-radius: 0.875rem;
+    transition: border-color 0.5s var(--ease-door);
+  }
+  .field-box select,
+  .field-box .select-button {
+    background-position: right 1.125rem center;
+  }
+  .field-box :is(input, select, .select-button, textarea):is(:hover, :focus, [aria-expanded="true"]) {
+    border-color: var(--color-pine);
+  }
+  .field-box ::placeholder {
+    color: #6b7871;
+  }
+  .form-note {
+    min-height: 1.6em;
+  }
+
+  /* Sale / rent switch */
+  .switch {
+    display: inline-flex;
+    padding: 0.25rem;
+    border-radius: 999px;
+  }
+  .switch label {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+  .switch input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .switch span {
+    display: block;
+    padding: 0.5rem 1.125rem;
+    border-radius: 999px;
+    font-size: 0.9688rem;
+    font-weight: 500;
+    transition:
+      background-color 0.5s var(--ease-door),
+      color 0.5s var(--ease-door);
+  }
+  .switch input:checked + span {
+    background: var(--color-pine);
+    color: #fff;
+  }
+  .switch input:focus-visible + span {
+    outline: 2px solid var(--color-pine);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Home cards ---------- */
+  .home-card img {
+    transition: transform 1.4s var(--ease-door);
+  }
+  @media (hover: hover) {
+    .home-card:hover .home-card-img {
+      transform: scale(1.06);
+    }
+  }
+  .save {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-pine);
+    transition:
+      background-color 0.4s var(--ease-door),
+      color 0.4s var(--ease-door);
+  }
+  .save:hover,
+  .save[aria-pressed="true"] {
+    background: var(--color-lime);
+  }
+  .save[aria-pressed="true"] path {
+    fill: currentColor;
+  }
+
+  /* ---------- Buying steps ---------- */
+  .step-body {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows 0.8s var(--ease-door),
+      opacity 0.8s var(--ease-door);
+  }
+  .step-body > * {
+    overflow: hidden;
+  }
+  .steps-live .step:not(.is-on) .step-body {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  .step {
+    transition: color 0.6s var(--ease-door);
+  }
+  .steps-live .step:not(.is-on) {
+    color: var(--color-moss);
+  }
+  .step-bar {
+    display: block;
+    height: 1px;
+    background: var(--color-line);
+  }
+  .step-bar i {
+    display: block;
+    height: 100%;
+    background: var(--color-pine);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  /* ---------- Service panels ---------- */
+  .panel {
+    flex: 1 1 0%;
+    min-width: 0;
+    transition: flex-grow 1s var(--ease-door);
+  }
+  .panel-more {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+  .panel-more > * {
+    overflow: hidden;
+  }
+  @media (min-width: 64rem) and (hover: hover) {
+    .panels:not(:hover, :focus-within) .panel:first-child,
+    .panel:hover,
+    .panel:focus-within {
+      flex-grow: 1.9;
+    }
+    .panel-more {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 0.9s var(--ease-door),
+        opacity 0.6s var(--ease-door);
+    }
+    .panels:not(:hover, :focus-within) .panel:first-child .panel-more,
+    .panel:hover .panel-more,
+    .panel:focus-within .panel-more {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+  }
+  .badge {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-pine);
+    overflow: hidden;
+    transition: background-color 0.5s var(--ease-door);
+  }
+  .badge svg {
+    transition: transform 0.7s var(--ease-door);
+  }
+  :is(a:hover, .panel:hover) .badge {
+    background: var(--color-lime);
+  }
+  :is(a:hover, .panel:hover) .badge svg {
+    transform: rotate(45deg);
+  }
+
+  /* ---------- Reviews slider: the centred card steps down like a door sill ---------- */
+  .reviews .splide__track {
+    padding-bottom: 2.5rem !important;
+  }
+  .review {
+    height: 100%;
+    background: var(--color-mist);
+    transition:
+      transform 0.9s var(--ease-door),
+      background-color 0.9s var(--ease-door),
+      color 0.9s var(--ease-door);
+  }
+  @media (min-width: 48rem) {
+    .splide__slide.is-active .review {
+      transform: translateY(2.25rem);
+      background: var(--color-pine);
+      color: #fff;
+    }
+  }
+  .round-btn {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    transition:
+      background-color 0.5s var(--ease-door),
+      border-color 0.5s var(--ease-door);
+  }
+  .round-btn:hover:not(:disabled) {
+    background: var(--color-lime);
+    border-color: var(--color-lime);
+  }
+  .round-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  /* ---------- Questions ---------- */
+  .faq-panel {
+    overflow: hidden;
+  }
+  .js .faq-panel {
+    height: 0;
+    visibility: hidden;
+  }
+  .faq-icon {
+    transition: transform 0.7s var(--ease-door);
+  }
+  [aria-expanded="true"] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  /* ---------- Footer ---------- */
+  .footer-link {
+    color: var(--color-moss);
+    transition: color 0.5s var(--ease-door);
+  }
+  .footer-link:is(:hover, :focus-visible) {
+    color: var(--color-pine);
+  }
+  .bg-lime ::selection {
+    background: var(--color-pine);
+    color: var(--color-lime);
+  }
+
+  /* ---------- Property gallery thumbs ---------- */
+  .thumbs .splide__slide {
+    border-radius: 0.875rem;
+    overflow: hidden;
+    opacity: 0.55;
+    cursor: pointer;
+    transition: opacity 0.5s var(--ease-door);
+  }
+  .thumbs .splide__slide:is(.is-active, :hover) {
+    opacity: 1;
+  }
+}
+
+@keyframes loader-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Lenis ---------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ---------- Visitors who ask for less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js [data-lines],
+  .js [data-rise],
+  .js [data-door],
+  .js [data-hero-media],
+  .js [data-hero-title],
+  .js [data-hero-item] {
+    visibility: visible;
+    opacity: 1;
+  }
+  .loader {
+    display: none;
+  }
+}
